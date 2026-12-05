@@ -1,0 +1,35 @@
+{
+  "_comment": [
+    "This data is based on guesswork and should be updated with actual ",
+    "measurements from the robot.",
+    "",
+    "Weights and dimensions are in imperial units, because that's what YAGSL expects. (*shrug*)",
+    "",
+    "Docs: https://docs.yagsl.com/configuring-yagsl/configuration/swerve-module-configuration"
+  ],
+  "location": {
+    "front": 8.5625,
+    "left": -8.5625
+  },
+  "absoluteEncoderOffset": 341.7,
+  "drive": {
+    "type": "krakenx60",
+    "id": 4,
+    "canbus": null
+  },
+  "angle": {
+    "type": "krakenx60",
+    "id": 3,
+    "canbus": null
+  },
+  "encoder": {
+    "type": "thrifty",
+    "id": 1,
+    "canbus": null
+  },
+  "inverted": {
+    "drive": false,
+    "angle": false
+  },
+  "absoluteEncoderInverted": false
+}

@@ -6,7 +6,7 @@ package frc.robot.hardware.actuators;
 
 import static org.wpilib.units.Units.Volts;
 
-import com.thethriftybot.devices.ThriftyNova;
+//import com.thethriftybot.devices.ThriftyNova;
 
 import java.io.Closeable;
 import java.io.IOException;

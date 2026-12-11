@@ -10,7 +10,7 @@ import static org.wpilib.units.Units.Meters;
 import static org.wpilib.units.Units.RPM;
 import static org.wpilib.units.Units.Seconds;
 
-//import com.pathplanner.lib.auto.NamedCommands;
+import com.pathplanner.lib.auto.NamedCommands;
 import org.wpilib.math.filter.SlewRateLimiter;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
@@ -162,27 +162,67 @@ public class RobotContainer {
   // The robot's subystems are listed here.
   //
 
-  private final IDrivebase m_drivebase = null;  private final IVision m_vision = null;  private final IIntake m_intake = switch (ROBOT_NAME) {
-    case Lizzie : new RealIntake();
-    default: yield new IIntake.NullIntake();
+  // private final IDrivebase m_drivebase = null;  private final IVision m_vision = null;  private final IIntake m_intake = switch (ROBOT_NAME) {
+  //   case Lizzie : new RealIntake();
+  //   default: yield new IIntake.NullIntake();
     
+  // };
+
+  private final IDrivebase m_drivebase = switch (ROBOT_NAME) {
+    case Sally : new NovaDriveBase();
+    case Lizzie : new NovaDriveBase();
+    case Simulated : new SimulationDrivebase();
+    default: yield new NovaDriveBase();
+  };
+  private final IVision m_vision = switch (ROBOT_NAME) {
+    case Lizzie : //new Vision(robotToCamTranslation, robotToCameraRot);
+    case Sally : new IVision.NullVision();
+    case Simulated :
+//      new SimulatedVision(robotToCamTranslation, robotToCameraRot);
+    default: yield new IVision.NullVision();
+  };
+  private final IIntake m_intake = switch (ROBOT_NAME) {
+    case Lizzie : new RealIntake();
+    case Sally, Simulated : new IIntake.NullIntake();
+    default: yield new IIntake.NullIntake();
   };
   private final IIndexer m_indexer = switch (ROBOT_NAME) {
-    case Lizzie -> new RealIndexer();
-    case Sally, Simulated -> new IIndexer.NullIndexer():;
+    case Lizzie : new RealIndexer();
+    case Sally, Simulated : new IIndexer.NullIndexer();
+    default: yield new IIndexer.NullIndexer();
   };
   private final IShooterHood m_hood = switch (ROBOT_NAME) {
-    case Lizzie -> new RealShooterHood():;
-    case Sally, Simulated -> new IShooterHood.NullShooterHood():;
+    case Lizzie : new RealShooterHood();
+    case Sally, Simulated : new IShooterHood.NullShooterHood();
+    default: yield new IShooterHood.NullShooterHood();
   };
   private final IShooter m_shooter = switch (ROBOT_NAME) {
-    case Lizzie -> new RealShooter():;
-    case Sally, Simulated -> new IShooter.NullShooter():;
+    case Lizzie : new RealShooter();
+    case Sally, Simulated : new IShooter.NullShooter();
+    default: yield new IShooter.NullShooter();
   };
   private final IClimber m_climber = switch (ROBOT_NAME) {
-    case Lizzie -> new RealClimber():;
-    case Sally, Simulated -> new IClimber.NullClimber():;
+    case Lizzie : new RealClimber();
+    case Sally, Simulated : new IClimber.NullClimber();
+    default: yield new IClimber.NullClimber();
   };
+
+  // private final IIndexer m_indexer = switch (ROBOT_NAME) {
+  //   case Lizzie -> new RealIndexer();
+  //   case Sally, Simulated -> new IIndexer.NullIndexer():;
+  // };
+  // private final IShooterHood m_hood = switch (ROBOT_NAME) {
+  //   case Lizzie -> new RealShooterHood():;
+  //   case Sally, Simulated -> new IShooterHood.NullShooterHood():;
+  // };
+  // private final IShooter m_shooter = switch (ROBOT_NAME) {
+  //   case Lizzie -> new RealShooter():;
+  //   case Sally, Simulated -> new IShooter.NullShooter():;
+  // };
+  // private final IClimber m_climber = switch (ROBOT_NAME) {
+  //   case Lizzie -> new RealClimber():;
+  //   case Sally, Simulated -> new IClimber.NullClimber():;
+  // };
 
   /**
    * Primary lighting control (owns the LED strip and will partition it out).
@@ -229,12 +269,7 @@ public class RobotContainer {
     if (ROBOT_NAME == RobotName.Sally || ROBOT_NAME == RobotName.Sally) {
     //  DriverStation.silenceJoystickConnectionWarning(true);
     }
-    this.m_intake = null;
-    this.m_indexer = null;
-    this.m_hood = null;
-    this.m_shooter = null;
-    //Todo: vvhat is this
-    this.m_climber = null;
+  
 
     //
     // Finish allocating our subsystems and setting them up.

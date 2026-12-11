@@ -6,10 +6,18 @@ package frc.robot.subsystems.real;
 
 import static org.wpilib.units.Units.Meters;
 
+//TODO: Thrifty changed everything(?) so we need to update everything(?) thrifty -->
+// Thrifty API : https://software.thethriftybot.com/javadoc/latest/index.html
+//https://docs.thethriftybot.com/software/thriftylib/latest/overview
+
 import com.ctre.phoenix6.hardware.Pigeon2;
-import com.thethriftybot.devices.ThriftyNova;
-import com.thethriftybot.devices.ThriftyNova.EncoderType;
-import com.thethriftybot.devices.ThriftyNova.ThriftyNovaConfig;
+import com.thrifty.nova.Nova;
+import com.thrifty.nova.NovaConfig;
+import com.thrifty.core.Motor.MotorType;
+import com.thrifty.core.MotorControl;
+import com.thrifty.canEncoder.CanEncoder;
+import com.thrifty.canEncoder.CanEncoderConfig;
+import com.thrifty.core.Motor;
 import org.wpilib.units.measure.Distance;
 import frc.robot.Constants;
 import frc.robot.Constants.CanBusIds.ThriftyNovaIds;
@@ -55,7 +63,7 @@ public class NovaDriveBase extends AbstractDrivebase {
    * @see #NovaDriveBase(ThriftyNova, ThriftyNova)
    */
   public NovaDriveBase() {
-    this(new ThriftyNova(ThriftyNovaIds.LEFT_LEADER_ID),
+    this(new Nova(NovaIds.LEFT_LEADER_ID),
         new ThriftyNova(ThriftyNovaIds.RIGHT_LEADER_ID));
   }
 

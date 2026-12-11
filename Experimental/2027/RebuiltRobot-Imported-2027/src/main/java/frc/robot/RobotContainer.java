@@ -163,11 +163,12 @@ public class RobotContainer {
   //
 
   private final IDrivebase m_drivebase = null;  private final IVision m_vision = null;  private final IIntake m_intake = switch (ROBOT_NAME) {
-    case Lizzie -> new RealIntake():;
-    case Sally, Simulated -> new IIntake.NullIntake():;
+    case Lizzie : new RealIntake();
+    default: yield new IIntake.NullIntake();
+    
   };
   private final IIndexer m_indexer = switch (ROBOT_NAME) {
-    case Lizzie -> new RealIndexer():;
+    case Lizzie -> new RealIndexer();
     case Sally, Simulated -> new IIndexer.NullIndexer():;
   };
   private final IShooterHood m_hood = switch (ROBOT_NAME) {
@@ -228,7 +229,12 @@ public class RobotContainer {
     if (ROBOT_NAME == RobotName.Sally || ROBOT_NAME == RobotName.Sally) {
     //  DriverStation.silenceJoystickConnectionWarning(true);
     }
+    this.m_intake = null;
+    this.m_indexer = null;
+    this.m_hood = null;
+    this.m_shooter = null;
     //Todo: vvhat is this
+    this.m_climber = null;
 
     //
     // Finish allocating our subsystems and setting them up.

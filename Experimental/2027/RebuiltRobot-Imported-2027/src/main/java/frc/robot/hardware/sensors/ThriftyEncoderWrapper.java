@@ -7,7 +7,10 @@ package frc.robot.hardware.sensors;
 import static org.wpilib.units.Units.Meters;
 import static org.wpilib.units.Units.MetersPerSecond;
 
-import com.thethriftybot.devices.ThriftyNova;
+import com.thrifty.nova.Nova;
+import com.thrifty.nova.NovaConfig;
+import com.thrifty.core.Motor.MotorType;
+import com.thrifty.core.MotorControl;
 import org.wpilib.units.measure.Distance;
 import org.wpilib.units.measure.LinearVelocity;
 import java.io.IOException;
@@ -20,7 +23,7 @@ public class ThriftyEncoderWrapper implements TrivialEncoder {
   private static final boolean DEBUG = false;
 
   /** Wrapped Thrifty Nova controller, providing access to encoder data. */
-  final ThriftyNova m_motorController;
+  final Nova m_motorController;
 
   /**
    * Outer diameter of the wheel. (Used to convert "revolutions" to linear
@@ -45,7 +48,7 @@ public class ThriftyEncoderWrapper implements TrivialEncoder {
    *                           motor
    */
   public ThriftyEncoderWrapper(
-      ThriftyNova motorController, Distance wheelOuterDiameter) {
+      Nova motorController, Distance wheelOuterDiameter) {
     this(motorController, wheelOuterDiameter, 1.0);
   }
 
@@ -58,7 +61,7 @@ public class ThriftyEncoderWrapper implements TrivialEncoder {
    * @param gearing            gearing ratio from the motor to the wheel (e.g.,
    *                           8.45)
    */
-  public ThriftyEncoderWrapper(ThriftyNova motorController,
+  public ThriftyEncoderWrapper(Nova motorController,
       Distance wheelOuterDiameter, double gearing) {
     m_motorController = motorController;
     m_wheelCircumference = wheelOuterDiameter.times(Math.PI);
@@ -94,7 +97,9 @@ public class ThriftyEncoderWrapper implements TrivialEncoder {
 
   @Override
   public void reset() {
-    m_motorController.setEncoderPosition(0);
+    m_motorController.setIntPosition(0); //There're like 3 different types of sensors to detect 
+  //position, 'nd I do not know wht they(/the differences between them) mean/are/chnge. Please observe
+  //the docs if issues arise: https://docs.thethriftybot.com/software/thriftylib/latest/encoders
   }
 
   @Override
@@ -105,6 +110,6 @@ public class ThriftyEncoderWrapper implements TrivialEncoder {
 
   @Override
   public double getRawPosition() {
-    return m_motorController.getPosition();
+    return m_motorController.getAbsPosition();
   }
 }

@@ -32,7 +32,7 @@
 //  * autonomous mode.
 //  */
 // public final class Autos {
-//         private final PathPlannerHelper m_autoHelper;
+      //   private final PathPlannerHelper m_autoHelper;
 //         IIndexer m_indexer;
 //         IIntake m_intake;
 //         IShooter m_shooter;

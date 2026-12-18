@@ -17,7 +17,7 @@ import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.kinematics.ChassisVelocities;
 import org.wpilib.math.kinematics.DifferentialDriveKinematics;
 import org.wpilib.math.kinematics.DifferentialDriveOdometry;
-//import org.wpilib.math.kinematics.DifferentialDriveWheelSpeeds;
+import org.wpilib.math.kinematics.DifferentialDriveWheelVelocities;
 import org.wpilib.units.measure.AngularVelocity;
 import org.wpilib.units.measure.Distance;
 import org.wpilib.units.measure.LinearVelocity;
@@ -105,7 +105,7 @@ public abstract class AbstractDrivebase
   }
 
   public void drivePID(ChassisVelocities chassisSpeeds) {
-    DifferentialDriveWheelSpeeds speeds = m_kinematics.toWheelSpeeds(chassisSpeeds);
+    DifferentialDriveWheelVelocities speeds = m_kinematics.toWheelSpeeds(chassisSpeeds);
     double leftPidOutput = m_leftPidController.calculate(
         getLeftEncoder().getVelocity().in(MetersPerSecond),
         speeds.leftMetersPerSecond);

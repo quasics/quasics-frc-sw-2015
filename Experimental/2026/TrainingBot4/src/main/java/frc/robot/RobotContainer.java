@@ -4,10 +4,12 @@
 
 package frc.robot;
 
+import static edu.wpi.first.units.Units.Degrees;
 import static edu.wpi.first.units.Units.Feet;
 import static edu.wpi.first.units.Units.Meters;
 import static edu.wpi.first.units.Units.Seconds;
 
+import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
@@ -19,9 +21,12 @@ import frc.robot.Constants.LogitechGamePad;
 import frc.robot.commands.DriveForDistance;
 import frc.robot.commands.DriveForTime;
 import frc.robot.commands.TankDrive;
+import frc.robot.commands.TurnForDegrees;
 import frc.robot.subsystems.AbstractDrivebase;
 import frc.robot.subsystems.RealNovaDrivebase;
 import frc.robot.subsystems.SimulatedDrivebase;
+
+import java.security.Key;
 import java.util.function.Supplier;
 
 /**
@@ -139,6 +144,8 @@ public class RobotContainer {
   private void addCommandsToDashboard() {
     SmartDashboard.putData("5 sec, 25%",
         new DriveForTime(m_driveBase, .25, Seconds.of(5)));
+    SmartDashboard.putData("40 degs, 50%",
+      new TurnForDegrees(m_driveBase, .50, Degrees.of(40)));
     // Examples of putting a button on the SmartDashboard to run a command.
     SmartDashboard.putData("3 feet, 25%",
         new DriveForDistance(m_driveBase, 0.25, Feet.of(3)));

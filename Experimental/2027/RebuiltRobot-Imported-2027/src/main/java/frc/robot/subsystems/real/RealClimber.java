@@ -8,7 +8,7 @@ import com.revrobotics.RelativeEncoder;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 
-import org.wpilib.util.Preferences;
+//import org.wpilib.util.Preferences;
 // import org.wpilib.shuffleboard.Shuffleboard;
 //import org.wpilib.smartdashboard.SendableChooser;
 import org.wpilib.command2.SubsystemBase;
@@ -43,22 +43,22 @@ public class RealClimber extends SubsystemBase implements IClimber {
     // +1).
     m_configuredDirection = Preferences.getInt(DIRECTION_PREFS_KEY, +1);
 
-    m_chooser.addOption(NORMAL_DIRECTON_LABEL, NORMAL_DIRECTION_VALUE);
-    m_chooser.addOption(INVERTED_DIRECTON_LABEL, INVERTED_DIRECTION_VALUE);
+    //m_chooser.addOption(NORMAL_DIRECTON_LABEL, NORMAL_DIRECTION_VALUE);
+    //m_chooser.addOption(INVERTED_DIRECTON_LABEL, INVERTED_DIRECTION_VALUE);
     if (m_configuredDirection > 0) {
-      m_chooser.setDefaultOption("Normal", NORMAL_DIRECTION_VALUE);
+    //  m_chooser.setDefaultOption("Normal", NORMAL_DIRECTION_VALUE);
     } else {
-      m_chooser.setDefaultOption("Inverted", INVERTED_DIRECTION_VALUE);
+    //  m_chooser.setDefaultOption("Inverted", INVERTED_DIRECTION_VALUE);
     }
 
-    Shuffleboard.getTab("Climber").add("Direction", m_chooser);
-    m_chooser.onChange(this::directionSelectionChanged);
+    // Shuffleboard.getTab("Climber").add("Direction", m_chooser);
+    // m_chooser.onChange(this::directionSelectionChanged);
   }
 
   private void directionSelectionChanged(Integer direction) {
     m_logger.log(Logger.Verbosity.Info, "Direction changed to " + direction);
     m_configuredDirection = direction;
-    Preferences.setInt(DIRECTION_PREFS_KEY, m_configuredDirection);
+   // Preferences.setInt(DIRECTION_PREFS_KEY, m_configuredDirection);
   }
 
   @Override
